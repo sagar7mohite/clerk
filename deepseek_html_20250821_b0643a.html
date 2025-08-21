@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>वकिली कामकाज अॅप</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .feature-card {
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .language-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+        #appContent {
+            min-height: calc(100vh - 200px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">वकिली सहाय्यक</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" id="homeLink">मुखपृष्ठ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="clientsLink">ग्राहक</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="casesLink">केष</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="calendarLink">कॅलेंडर</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" id="documentsLink">दस्तऐवज</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4" id="appContent">
+        <!-- Home View -->
+        <div id="homeView">
+            <div class="row">
+                <div class="col-12">
+                    <div class="p-5 mb-4 bg-light rounded-3">
+                        <div class="container-fluid py-5">
+                            <h1 class="display-5 fw-bold">वकिली कामकाज अॅप</h1>
+                            <p class="col-md-8 fs-4">हा अॅप तुम्हाला वकिली कामकाजासाठी सर्व आवश्यक साधने प्रदान करतो. ग्राहक व्यवस्थापन, केस ट्रॅकिंग, दस्तऐवज संचयन आणि अधिक.</p>
+                            <button class="btn btn-primary btn-lg" id="getStartedBtn">सुरु करा</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-3 g-4">
+                <div class="col">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">ग्राहक व्यवस्थापन</h5>
+                            <p class="card-text">सर्व ग्राहकांची माहिती एकाच ठिकाणी व्यवस्थित करा.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">केस ट्रॅकिंग</h5>
+                            <p class="card-text">प्रत्येक केसची स्थिती, तारखा आणि अपडेट्स ट्रॅक करा.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card feature-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">दस्तऐवज संचयन</h5>
+                            <p class="card-text">सर्व महत्त्वाचे दस्तऐवज सुरक्षितपणे संग्रहित करा.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other views will be dynamically inserted here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white mt-5 py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>© 2023 वकिली सहाय्यक अॅप. सर्व हक्क राखीव.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>विनामूल्य आवृत्ती</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple navigation functionality
+        document.getElementById('homeLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showHomeView();
+        });
+
+        document.getElementById('clientsLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showClientsView();
+        });
+
+        document.getElementById('casesLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            showCasesView();
+        });
+
+        document.getElementById('getStartedBtn').addEventListener('click', function() {
+            showClientsView();
+        });
+
+        function showHomeView() {
+            document.getElementById('appContent').innerHTML = document.getElementById('homeView').innerHTML;
+        }
+
+        function showClientsView() {
+            document.getElementById('appContent').innerHTML = `
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="mb-4">ग्राहक व्यवस्थापन</h2>
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">ग्राहक यादी</h5>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>नाव</th>
+                                            <th>संपर्क</th>
+                                            <th>केस संख्या</th>
+                                            <th>क्रिया</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>राजेश शर्मा</td>
+                                            <td>9876543210</td>
+                                            <td>5</td>
+                                            <td><button class="btn btn-sm btn-info">बघा</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>सुनिता पाटील</td>
+                                            <td>9123456789</td>
+                                            <td>3</td>
+                                            <td><button class="btn btn-sm btn-info">बघा</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button class="btn btn-primary">नवीन ग्राहक जोडा</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showCasesView() {
+            document.getElementById('appContent').innerHTML = `
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="mb-4">केस व्यवस्थापन</h2>
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">केस यादी</h5>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>केस क्रमांक</th>
+                                            <th>ग्राहक</th>
+                                            <th>कोर्ट</th>
+                                            <th>पुढील तारीख</th>
+                                            <th>स्थिती</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1234/2023</td>
+                                            <td>राजेश शर्मा</td>
+                                            <td>जिल्हा न्यायालय</td>
+                                            <td>15 डिसेंबर 2023</td>
+                                            <td><span class="badge bg-warning">चालू</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>5678/2023</td>
+                                            <td>सुनिता पाटील</td>
+                                            <td>सत्र न्यायालय</td>
+                                            <td>20 डिसेंबर 2023</td>
+                                            <td><span class="badge bg-info">न्यायालयीन</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <button class="btn btn-primary">नवीन केस जोडा</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
